@@ -219,6 +219,78 @@
   .icon-item:hover .icon-circle svg{color:#fff;}
   .icon-item .label{font-size:.82rem; font-weight:600; color:var(--muted);}
 
+  /* ===== admin panel ===== */
+  .admin-dot{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:22px; height:22px; margin-left:2px; margin-bottom:-6px;
+    vertical-align:middle; cursor:pointer;
+  }
+  .admin-dot::after{
+    content:''; display:block; width:6px; height:6px; border-radius:50%;
+    background:var(--muted); opacity:.15; transition:opacity .2s;
+  }
+  .admin-dot:hover::after{opacity:.45;}
+
+  #adminOverlay{
+    position:fixed; inset:0; z-index:9998; background:rgba(28,24,20,.55);
+    display:none; align-items:center; justify-content:center; padding:20px;
+  }
+  #adminOverlay.show{display:flex;}
+  .admin-box{
+    background:var(--paper); border-radius:12px; padding:28px 26px; width:100%; max-width:320px;
+    box-shadow:var(--shadow); text-align:center;
+  }
+  .admin-box h3{font-size:1.1rem; margin-bottom:6px;}
+  .admin-box p{font-size:.8rem; color:var(--muted); margin-bottom:16px;}
+  .admin-box input{
+    width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px;
+    font-size:.95rem; margin-bottom:12px; font-family:'Inter',sans-serif;
+  }
+  .admin-box .err{color:var(--oxblood); font-size:.78rem; min-height:16px; margin-bottom:6px;}
+  .admin-box .row{display:flex; gap:10px;}
+  .admin-box button{
+    flex:1; padding:10px 0; border-radius:8px; border:none; cursor:pointer;
+    font-weight:600; font-size:.85rem; font-family:'Inter',sans-serif;
+  }
+  .admin-box .go{background:var(--ink); color:#fff;}
+  .admin-box .cancel{background:var(--cream); color:var(--ink); border:1px solid var(--line);}
+
+  body.admin-on [contenteditable="true"]{
+    outline:1.5px dashed var(--brass-dark); outline-offset:3px; border-radius:4px;
+    cursor:text;
+  }
+  body.admin-on [contenteditable="true"]:focus{ outline-color:var(--oxblood); background:rgba(168,133,79,.08); }
+
+  .img-edit-wrap{ position:relative; }
+  .img-edit-btn{
+    display:none; position:absolute; top:10px; right:10px; z-index:5;
+    background:rgba(28,24,20,.82); color:#fff; border:none; border-radius:8px;
+    padding:8px 12px; font-size:.75rem; font-weight:600; cursor:pointer;
+    font-family:'Inter',sans-serif; letter-spacing:.02em;
+  }
+  body.admin-on .img-edit-btn{ display:block; }
+  body.admin-on .img-edit-wrap{ outline:1.5px dashed var(--brass-dark); outline-offset:2px; border-radius:8px; }
+
+  #adminToolbar{
+    position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:9999;
+    background:var(--ink); color:#fff; padding:12px 16px; border-radius:999px;
+    display:none; align-items:center; gap:14px; box-shadow:var(--shadow);
+  }
+  body.admin-on #adminToolbar{ display:flex; }
+  #adminToolbar span{font-size:.78rem; color:#d8d2c6;}
+  #adminToolbar button{
+    border:none; border-radius:999px; padding:8px 16px; font-size:.8rem; font-weight:700;
+    cursor:pointer; font-family:'Inter',sans-serif;
+  }
+  #adminToolbar .save{background:var(--brass); color:var(--ink);}
+  #adminToolbar .exit{background:transparent; color:#fff; border:1px solid rgba(255,255,255,.3) !important;}
+  #adminToast{
+    position:fixed; left:50%; bottom:80px; transform:translateX(-50%); z-index:9999;
+    background:var(--ink); color:#fff; padding:9px 18px; border-radius:999px; font-size:.78rem;
+    opacity:0; pointer-events:none; transition:opacity .25s;
+  }
+  #adminToast.show{opacity:1;}
+
   /* footer */
   footer{
     background:var(--paper); border-top:1px solid var(--line); padding:64px 28px 40px; text-align:center;
@@ -326,7 +398,10 @@
       </div>
       <div class="grid-3">
         <div class="product-card">
-          <img class="product-image" src="./ed39d79a-2934-48c0-85c5-3678b3c4d35e.png" alt="Premium kostyumlar">
+          <div class="img-edit-wrap">
+            <img class="product-image" data-key="img1" src="./ed39d79a-2934-48c0-85c5-3678b3c4d35e.png" alt="Premium kostyumlar">
+            <button type="button" class="img-edit-btn" data-target="img1">Rasmni almashtirish</button>
+          </div>
           <div class="product-body">
             <h3 data-i18n="p1Title">Premium Kostyumlar</h3>
             <p data-i18n="p1Desc">Asosan xitoy va turkiya matolaridan ishlab chiqariladi.</p>
@@ -334,7 +409,10 @@
         </div>
 
         <div class="product-card">
-          <img class="product-image" src="./photo_2026-07-05_22-19-54.jpg" alt="Premium koylaklar">
+          <div class="img-edit-wrap">
+            <img class="product-image" data-key="img2" src="./photo_2026-07-05_22-19-54.jpg" alt="Premium koylaklar">
+            <button type="button" class="img-edit-btn" data-target="img2">Rasmni almashtirish</button>
+          </div>
           <div class="product-body">
             <h3 data-i18n="p2Title">Premium Koylaklar</h3>
             <p data-i18n="p2Desc">Yuqori sifatli matodan tayyorlangan, klassik va zamonaviy fasonlardagi koylaklar. Har qanday uslubga mos, qulay kesim.</p>
@@ -342,7 +420,10 @@
         </div>
 
         <div class="product-card">
-          <img class="product-image" src="./photo_2026-07-05_22-19-43.jpg" alt="Premium oyoq kiyimlar">
+          <div class="img-edit-wrap">
+            <img class="product-image" data-key="img3" src="./photo_2026-07-05_22-19-43.jpg" alt="Premium oyoq kiyimlar">
+            <button type="button" class="img-edit-btn" data-target="img3">Rasmni almashtirish</button>
+          </div>
           <div class="product-body">
             <h3 data-i18n="p3Title">Premium Oyoq Kiyimlar</h3>
             <p data-i18n="p3Desc">Tabiiy charm va yuqori sifatli materiallardan tayyorlangan klassik va zamonaviy oyoq kiyimlar.</p>
@@ -371,7 +452,7 @@
         </div>
         <div class="info-row">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6.6 10.8a15.7 15.7 0 0 0 6.6 6.6l2.2-2.2a1.3 1.3 0 0 1 1.3-.3 9 9 0 0 0 2.8.5 1.3 1.3 0 0 1 1.3 1.3V20a1.3 1.3 0 0 1-1.3 1.3A16.7 16.7 0 0 1 3 4.3 1.3 1.3 0 0 1 4.3 3h3.1A1.3 1.3 0 0 1 8.7 4.3a9 9 0 0 0 .5 2.8 1.3 1.3 0 0 1-.3 1.3z"/></svg>
-          <div><b data-i18n="phoneLabel">Telefon raqam:</b><span class="val">+998 97 255 99 66</span></div>
+          <div><b data-i18n="phoneLabel">Telefon raqam:</b><span class="val" data-key="phone">+998 97 255 99 66</span></div>
         </div>
       </div>
 
@@ -439,8 +520,31 @@
   <div class="wordmark">GENTLEMAN HOUSE</div>
   <p class="tagline" data-i18n="heroTag">Premium erkaklar kiyimi do'koni — Nafis, Zamonaviy, Mukammal</p>
   <div class="rule"></div>
-  <p class="copy"><span data-i18n="footCopy">© 2026 GENTLEMAN HOUSE. Barcha huquqlar himoyalangan.</span> | Premium Men's Fashion</p>
+  <p class="copy"><span data-i18n="footCopy">© 2026 GENTLEMAN HOUSE. Barcha huquqlar himoyalangan.</span> | Premium Men's Fashion<span class="admin-dot" id="adminDot" title=""></span></p>
 </footer>
+
+<!-- ADMIN LOGIN MODAL -->
+<div id="adminOverlay">
+  <div class="admin-box">
+    <h3>Admin kirish</h3>
+    <p>Sahifani tahrirlash uchun parolni kiriting</p>
+    <input type="password" id="adminPass" placeholder="Parol" autocomplete="off">
+    <div class="err" id="adminErr"></div>
+    <div class="row">
+      <button type="button" class="cancel" id="adminCancel">Bekor qilish</button>
+      <button type="button" class="go" id="adminGo">Kirish</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN TOOLBAR -->
+<div id="adminToolbar">
+  <span>Admin rejimi</span>
+  <button type="button" class="save" id="adminSave">Saqlash</button>
+  <button type="button" class="exit" id="adminExit">Chiqish</button>
+</div>
+<div id="adminToast"></div>
+<input type="file" id="adminFileInput" accept="image/*" style="display:none;">
 
 <script>
   const burgerBtn = document.getElementById('burgerBtn');
@@ -495,11 +599,28 @@
     footCopy:{uz:"© 2026 GENTLEMAN HOUSE. Barcha huquqlar himoyalangan.", ru:"© 2026 GENTLEMAN HOUSE. Все права защищены."}
   };
 
+  // ---- admin overrides storage ----
+  const ADMIN_KEY = 'gh_admin_data_v1';
+  const ADMIN_PASSWORDS = ['admin123','123456'];
+  function loadOverrides(){
+    try{
+      const raw = localStorage.getItem(ADMIN_KEY);
+      if(!raw) return {i18n:{}, static:{}, images:{}};
+      const parsed = JSON.parse(raw);
+      return {i18n:parsed.i18n||{}, static:parsed.static||{}, images:parsed.images||{}};
+    }catch(e){ return {i18n:{}, static:{}, images:{}}; }
+  }
+  let overrides = loadOverrides();
+  let currentLang = 'uz';
+
   function setLang(lang){
+    currentLang = lang;
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
-      if(dict[key] && dict[key][lang]) el.textContent = dict[key][lang];
+      const ov = overrides.i18n[key] && overrides.i18n[key][lang];
+      if(ov){ el.textContent = ov; }
+      else if(dict[key] && dict[key][lang]){ el.textContent = dict[key][lang]; }
     });
     document.querySelectorAll('.lang-toggle button').forEach(b => {
       b.classList.toggle('active', b.dataset.lang === lang);
@@ -507,6 +628,128 @@
   }
   document.querySelectorAll('.lang-toggle button').forEach(btn => {
     btn.addEventListener('click', () => setLang(btn.dataset.lang));
+  });
+
+  function applyStaticAndImageOverrides(){
+    document.querySelectorAll('[data-key]').forEach(el => {
+      const key = el.getAttribute('data-key');
+      if(key.startsWith('img')){
+        if(overrides.images[key]) el.src = overrides.images[key];
+      } else {
+        if(overrides.static[key]) el.textContent = overrides.static[key];
+      }
+    });
+  }
+  applyStaticAndImageOverrides();
+  setLang('uz');
+
+  // ---- admin panel ----
+  const adminOverlay = document.getElementById('adminOverlay');
+  const adminPass = document.getElementById('adminPass');
+  const adminErr = document.getElementById('adminErr');
+  const adminDot = document.getElementById('adminDot');
+  const adminFileInput = document.getElementById('adminFileInput');
+  const adminToast = document.getElementById('adminToast');
+  let pendingImageTarget = null;
+
+  function showToast(msg){
+    adminToast.textContent = msg;
+    adminToast.classList.add('show');
+    setTimeout(()=>adminToast.classList.remove('show'), 1800);
+  }
+
+  function openLogin(){
+    adminOverlay.classList.add('show');
+    adminErr.textContent = '';
+    adminPass.value = '';
+    setTimeout(()=>adminPass.focus(), 50);
+  }
+  function closeLogin(){
+    adminOverlay.classList.remove('show');
+  }
+  adminDot.addEventListener('click', openLogin);
+  document.getElementById('adminCancel').addEventListener('click', closeLogin);
+  adminOverlay.addEventListener('click', (e)=>{ if(e.target === adminOverlay) closeLogin(); });
+  adminPass.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') attemptLogin(); });
+  document.getElementById('adminGo').addEventListener('click', attemptLogin);
+
+  function attemptLogin(){
+    const val = adminPass.value.trim();
+    if(ADMIN_PASSWORDS.includes(val)){
+      closeLogin();
+      enterAdminMode();
+    } else {
+      adminErr.textContent = 'Parol noto\'g\'ri';
+    }
+  }
+
+  function enterAdminMode(){
+    document.body.classList.add('admin-on');
+    document.querySelectorAll('[data-i18n], [data-key]:not(img)').forEach(el => {
+      el.setAttribute('contenteditable', 'true');
+    });
+    showToast('Admin rejimi yoqildi — matnlarni bosib tahrirlang');
+  }
+
+  function exitAdminMode(){
+    document.body.classList.remove('admin-on');
+    document.querySelectorAll('[contenteditable="true"]').forEach(el => {
+      el.removeAttribute('contenteditable');
+    });
+    // reload saved state so unsaved edits are discarded
+    overrides = loadOverrides();
+    applyStaticAndImageOverrides();
+    setLang(currentLang);
+  }
+
+  document.getElementById('adminExit').addEventListener('click', exitAdminMode);
+
+  document.getElementById('adminSave').addEventListener('click', ()=>{
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      overrides.i18n[key] = overrides.i18n[key] || {};
+      overrides.i18n[key][currentLang] = el.textContent.trim();
+    });
+    document.querySelectorAll('[data-key]').forEach(el => {
+      const key = el.getAttribute('data-key');
+      if(key.startsWith('img')){
+        overrides.images[key] = el.src;
+      } else {
+        overrides.static[key] = el.textContent.trim();
+      }
+    });
+    try{
+      localStorage.setItem(ADMIN_KEY, JSON.stringify(overrides));
+      showToast('Saqlandi ✓');
+    }catch(e){
+      showToast('Xatolik: saqlab bo\'lmadi');
+    }
+  });
+
+  // prevent navigation while editing links in admin mode
+  document.addEventListener('click', (e)=>{
+    if(!document.body.classList.contains('admin-on')) return;
+    const a = e.target.closest('a');
+    if(a && a.hasAttribute('contenteditable')){ e.preventDefault(); }
+  }, true);
+
+  // image replace
+  document.querySelectorAll('.img-edit-btn').forEach(btn => {
+    btn.addEventListener('click', ()=>{
+      pendingImageTarget = btn.getAttribute('data-target');
+      adminFileInput.click();
+    });
+  });
+  adminFileInput.addEventListener('change', ()=>{
+    const file = adminFileInput.files[0];
+    if(!file || !pendingImageTarget) return;
+    const reader = new FileReader();
+    reader.onload = (ev)=>{
+      const img = document.querySelector('img[data-key="'+pendingImageTarget+'"]');
+      if(img) img.src = ev.target.result;
+      adminFileInput.value = '';
+    };
+    reader.readAsDataURL(file);
   });
 </script>
 
