@@ -612,6 +612,8 @@
   }
   let overrides = loadOverrides();
   let currentLang = 'uz';
+  let adminSyncChannel = null;
+  try { adminSyncChannel = new BroadcastChannel('gh_admin_channel'); } catch (e) {}
 
   function setLang(lang){
     currentLang = lang;
@@ -640,8 +642,33 @@
       }
     });
   }
-  applyStaticAndImageOverrides();
-  setLang('uz');
+
+  function applyOverridesToDom(){
+    applyStaticAndImageOverrides();
+    setLang(currentLang);
+  }
+
+  function syncOverridesFromStorage(newOverrides){
+    overrides = newOverrides || loadOverrides();
+    applyOverridesToDom();
+  }
+
+  window.addEventListener('storage', (event)=>{
+    if(event.key === ADMIN_KEY){
+      syncOverridesFromStorage(loadOverrides());
+      showToast('Yangilanish ko\'rindi');
+    }
+  });
+
+  if(adminSyncChannel){
+    adminSyncChannel.addEventListener('message', (event)=>{
+      if(event.data && event.data.type === 'gh-admin-update'){
+        syncOverridesFromStorage(event.data.overrides);
+      }
+    });
+  }
+
+  applyOverridesToDom();
 
   // ---- admin panel ----
   const adminOverlay = document.getElementById('adminOverlay');
@@ -698,8 +725,7 @@
     });
     // reload saved state so unsaved edits are discarded
     overrides = loadOverrides();
-    applyStaticAndImageOverrides();
-    setLang(currentLang);
+    applyOverridesToDom();
   }
 
   document.getElementById('adminExit').addEventListener('click', exitAdminMode);
@@ -720,6 +746,10 @@
     });
     try{
       localStorage.setItem(ADMIN_KEY, JSON.stringify(overrides));
+      if(adminSyncChannel){
+        adminSyncChannel.postMessage({type:'gh-admin-update', overrides});
+      }
+      applyOverridesToDom();
       showToast('Saqlandi ✓');
     }catch(e){
       showToast('Xatolik: saqlab bo\'lmadi');
